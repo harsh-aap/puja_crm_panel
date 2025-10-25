@@ -1,26 +1,115 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-github-dark-border-default: #30363d;
+  --color-github-dark-border-muted: #21262d;
+  --color-github-dark-fg-default: #c9d1d9;
+  --color-github-dark-fg-muted: #8b949e;
+  --color-github-dark-fg-subtle: #6e7681;
+  --color-github-dark-fg-onEmphasis: #ffffff;
+  --color-github-dark-canvas-default: #0d1117;
+  --color-github-dark-canvas-subtle: #161b22;
+  --color-github-dark-canvas-inset: #21262d;
+  --color-github-dark-canvas-overlay: #161b22;
+  --color-github-dark-neutral-emphasis: #6e7681;
+  --color-github-dark-neutral-muted: rgba(177,186,196,0.4);
+  --color-github-dark-neutral-subtle: rgba(240,246,252,0.1);
+  --color-github-dark-accent-fg: #58a6ff;
+  --color-github-dark-accent-emphasis: #1f6feb;
+  --color-github-dark-accent-muted: rgba(56,139,253,0.4);
+  --color-github-dark-accent-subtle: rgba(177,186,196,0.1);
+  --color-github-dark-success-fg: #56d364;
+  --color-github-dark-success-emphasis: #238636;
+  --color-github-dark-success-muted: rgba(46,160,67,0.4);
+  --color-github-dark-success-subtle: rgba(63,185,80,0.1);
+  --color-github-dark-attention-fg: #d29922;
+  --color-github-dark-attention-emphasis: #bb8009;
+  --color-github-dark-attention-muted: rgba(187,128,9,0.4);
+  --color-github-dark-attention-subtle: rgba(187,128,9,0.1);
+  --color-github-dark-danger-fg: #f85149;
+  --color-github-dark-danger-emphasis: #da3633;
+  --color-github-dark-danger-muted: rgba(248,81,73,0.4);
+  --color-github-dark-danger-subtle: rgba(248,81,73,0.1);
+
+  --color-github-light-border-default: #d0d7de;
+  --color-github-light-border-muted: #d8dee4;
+  --color-github-light-fg-default: #24292f;
+  --color-github-light-fg-muted: #656d76;
+  --color-github-light-fg-subtle: #6e7681;
+  --color-github-light-fg-onEmphasis: #ffffff;
+  --color-github-light-canvas-default: #ffffff;
+  --color-github-light-canvas-subtle: #f6f8fa;
+  --color-github-light-canvas-inset: #f6f8fa;
+  --color-github-light-canvas-overlay: #ffffff;
+  --color-github-light-neutral-emphasis: #656d76;
+  --color-github-light-neutral-muted: rgba(175,184,193,0.2);
+  --color-github-light-neutral-subtle: rgba(234,238,242,0.5);
+  --color-github-light-accent-fg: #0969da;
+  --color-github-light-accent-emphasis: #0969da;
+  --color-github-light-accent-muted: rgba(9,105,218,0.4);
+  --color-github-light-accent-subtle: rgba(9,105,218,0.1);
+  --color-github-light-success-fg: #1a7f37;
+  --color-github-light-success-emphasis: #1f883d;
+  --color-github-light-success-muted: rgba(26,127,55,0.4);
+  --color-github-light-success-subtle: rgba(34,197,94,0.1);
+  --color-github-light-attention-fg: #9a6700;
+  --color-github-light-attention-emphasis: #9a6700;
+  --color-github-light-attention-muted: rgba(154,103,0,0.4);
+  --color-github-light-attention-subtle: rgba(154,103,0,0.1);
+  --color-github-light-danger-fg: #cf222e;
+  --color-github-light-danger-emphasis: #cf222e;
+  --color-github-light-danger-muted: rgba(207,34,46,0.4);
+  --color-github-light-danger-subtle: rgba(207,34,46,0.1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  /* GitHub Dark Theme */
+  .github-dark {
+    --bg-canvas-default: #0d1117;
+    --bg-canvas-subtle: #161b22;
+    --bg-canvas-inset: #21262d;
+    --border-default: #30363d;
+    --fg-default: #c9d1d9;
+    --fg-muted: #8b949e;
+    --fg-subtle: #6e7681;
+    --accent-fg: #58a6ff;
+    --accent-emphasis: #1f6feb;
+    --success-fg: #56d364;
+    --attention-fg: #d29922;
+    --severe-fg: #f85149;
+    --danger-fg: #f85149;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* GitHub Light Theme */
+  .github-light {
+    --bg-canvas-default: #ffffff;
+    --bg-canvas-subtle: #f6f8fa;
+    --bg-canvas-inset: #f6f8fa;
+    --border-default: #d0d7de;
+    --fg-default: #24292f;
+    --fg-muted: #656d76;
+    --fg-subtle: #6e7681;
+    --accent-fg: #0969da;
+    --accent-emphasis: #0969da;
+    --success-fg: #1a7f37;
+    --attention-fg: #1f883d;
+    --severe-fg: #bd1100;
+    --danger-fg: #cf222e;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-canvas-default);
+  color: var(--fg-default);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+* {
+  box-sizing: border-box;
 }
